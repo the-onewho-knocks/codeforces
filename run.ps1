@@ -88,16 +88,12 @@ if ($verdict -eq "OK") {
 Write-Host "Time: $timeMs ms (limit: $timeLimitMs ms) | Memory: $memMB MB (limit: $memLimitMB MB)" -ForegroundColor $color
 
 if ($verdict -eq "WA") {
-    $e = @(($expRaw -split "`r?`n")); $a = @(($actRaw -split "`r?`n"))
-    for ($i = 0; $i -lt [math]::Max($e.Count, $a.Count); $i++) {
-        if ((Normalize $e[$i]) -ne (Normalize $a[$i])) {
-            Write-Host ""
-            Write-Host "First diff at line $($i+1):" -ForegroundColor Gray
-            Write-Host "  expected: $($e[$i])"
-            Write-Host "  got     : $($a[$i])"
-            break
-        }
-    }
+    Write-Host ""
+    Write-Host "----- EXPECTED -----" -ForegroundColor Green
+    Write-Host $expRaw.TrimEnd()
+    Write-Host ""
+    Write-Host "----- GOT -----" -ForegroundColor Yellow
+    Write-Host $actRaw.TrimEnd()
 }
 if ($verdict -like "RE*") {
     $err = $errTask.Result
