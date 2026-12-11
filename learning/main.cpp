@@ -2,35 +2,39 @@
 using namespace std;
 using ll = long long;
 
+void solve()
+{
+
+    ll n, m;
+    cin >> n >> m;
+
+    vector<pair<ll, ll>> v(m);
+    for (ll i = 0; i < m; ++i)
+    {
+        ll a, b;
+        cin >> a >> b;
+
+        v[i] = {b - 1, a};
+    }
+
+    sort(v.begin(), v.end());
+    ll ans = 0;
+    ll last = 0;
+
+    for (auto &[r, l] : v)
+    {
+        if (last < l || last > r)
+        {
+            ans++;
+            last = r;
+        }
+    }
+
+    cout << ans << endl;
+};
+
 int main()
 {
-    ll n ;
-    cin >> n;
 
-    ll count = 0;
-    set<ll> st;
-
-    for(ll i = 1 ; i <= 2*n ; ++i){
-        st.insert(i);
-    }
-
-    vector<ll> arr(n);
-
-    for(ll i = 0 ; i < n; ++i ){
-        cin >> arr[i];
-        st.erase(arr[i]);
-    }
-
-    for(ll i = 0 ; i < n; ++i){
-        auto it = st.upper_bound(arr[i]);
-        if(it != st.end()){
-            count++;
-            st.erase(it);
-        }
-        else{
-            st.erase(st.begin());
-        }
-    }
-
-    cout<<count<<endl;
+    solve();
 }
